@@ -1,4 +1,9 @@
 # Ukrainian grammatical error correction
+- Vladyslav Cherniuk
+
+GitHib repo: https://github.com/Kofful/gec-ukr
+
+HuggingFace model: https://huggingface.co/Kofful/gec-ukr
 
 The train dataset contains corrections from UA-GEC, skipping Fluency-related errors. The data visually matches `gec-only` data. So to split the train set into train and validation, I decided to use the UA-GEC annotations for splitting with better class distribution and make validation set with somewhat similar distribution as test. So I used Codex for counting the annotations and splitting itself. I got two documents: `sub_train.csv` and `sub_val.csv`. Also, I got `sub_train_weights.json` with weights for each specific training sample to use later.
 
@@ -49,3 +54,7 @@ Having Recall much lower than Precision on all models, I decided to make model d
 This has improved Recall much and led to higher Edit F1 score.
 
 Also, as I evaluated only on the shortest examples in the validation set, I missed that I didn't process long rows, and they would worsen the metrics. So I've added splitting them into paragraphs the same way it was done for training data, but I also split paragraphs by sentences additionally and formed batches of them as well to not miss longer sentences that potentially contain more corrections.
+
+I did not compare metrics here because here I took the whole validation set instead only half of it. So the final submission on Kaggle had Edit F1 0.55:
+
+![submission.png](data/images/submission.png)
