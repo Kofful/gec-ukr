@@ -41,3 +41,11 @@ After that, I wanted to take class distribution into account, so I've implemente
 ![qwen_weighted_lora.png](data/images/qwen_weighted_lora.png)
 
 This has worsened both Precision and Recall. I suppose, it's because by increasing the whole sample weight we didn't increase the weight of specific classes in the sample. So I've changed the model back to have no weights per sample.
+
+Having Recall much lower than Precision on all models, I decided to make model do more corrections than it does now. To achieve this, I added token weights for each changed token in the training data. This way, the model will be penalized more for the parts where the changes must be made then for the unchanged parts.
+
+![qwen_token_weighted_lora.png](data/images/qwen_token_weighted_lora.png)
+
+This has improved Recall much and led to higher Edit F1 score.
+
+Also, as I evaluated only on the shortest examples in the validation set, I missed that I didn't process long rows, and they would worsen the metrics. So I've added splitting them into paragraphs the same way it was done for training data, but I also split paragraphs by sentences additionally and formed batches of them as well to not miss longer sentences that potentially contain more corrections.

@@ -1,4 +1,7 @@
 .idea/
 .venv/
 .ipynb_checkpoints/
+.env
+.env.*
+!.env.example
 lora*-adapter/
